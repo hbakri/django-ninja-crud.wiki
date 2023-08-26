@@ -1,0 +1,89 @@
+# CreateModelView
+
+```python
+class CreateModelView(AbstractModelView)
+```
+
+A view class that handles creating instances of a model.
+It allows customization through an model factory, pre- and post-save hooks,
+and also supports decorators.
+
+**Example**:
+
+```python
+from ninja_crud.views import ModelViewSet, CreateModelView
+from example.models import Department, Employee
+from example.schemas import DepartmentIn, DepartmentOut, EmployeeIn, EmployeeOut
+
+class DepartmentViewSet(ModelViewSet):
+    model_class = Department
+
+    # Basic usage: Create a department
+    # POST /departments/
+    create = CreateModelView(
+        input_schema=DepartmentIn,
+        output_schema=DepartmentOut
+    )
+
+    # Advanced usage: Create an employee for a specific department
+    # POST /departments/{id}/employees/
+    create_employee = CreateModelView(
+        detail=True,
+        model_factory=lambda id: Employee(department_id=id),
+        input_schema=EmployeeIn,
+        output_schema=EmployeeOut,
+    )
+```
+
+### \_\_init\_\_
+
+```python
+def __init__(input_schema: Type[Schema],
+             output_schema: Type[Schema],
+             detail: bool = False,
+             model_factory: Union[DetailModelFactory,
+                                  CollectionModelFactory] = None,
+             pre_save: Union[CreateDetailSaveHook,
+                             CreateCollectionSaveHook] = None,
+             post_save: Union[CreateDetailSaveHook,
+                              CreateCollectionSaveHook] = None,
+             decorators: List[Callable] = None,
+             router_kwargs: Optional[dict] = None) -> None
+```
+
+Initializes the CreateModelView.
+
+**Arguments**:
+
+- `input_schema` _Type[Schema]_ - The schema used to deserialize the payload.
+- `output_schema` _Type[Schema]_ - The schema used to serialize the created instance.
+- `detail` _bool, optional_ - Whether the view is a detail or collection view. Defaults to False.
+  
+  If set to True, `model_factory` must be provided.
+- `model_factory` _Union[DetailModelFactory, CollectionModelFactory], optional_ - A function
+  that returns a new instance of a model. Defaults to None.
+  
+  The function should have one of the following signatures:
+  - For `detail=False`: () -> Model
+  - For `detail=True`: (id: Any) -> Model
+  
+  If not provided, the `model_class` specified in the `ModelViewSet` will be used.
+- `pre_save` _Union[CreateDetailSaveHook, CreateCollectionSaveHook], optional_ - A function that
+  is called before saving the instance. Defaults to None.
+  
+  The function should have one of the following signatures:
+  - For `detail=False`: (request: HttpRequest, instance: Model) -> None
+  - For `detail=True`: (request: HttpRequest, id: Any, instance: Model) -> None
+  
+  If not provided, the function will be a no-op.
+- `post_save` _Union[CreateDetailSaveHook, CreateCollectionSaveHook], optional_ - A function that
+  is called after saving the instance. Defaults to None.
+  
+  The function should have one of the following signatures:
+  - For `detail=False`: (request: HttpRequest, instance: Model) -> None
+  - For `detail=True`: (request: HttpRequest, id: Any, instance: Model) -> None
+  
+  If not provided, the function will be a no-op.
+- `decorators` _List[Callable], optional_ - A list of decorators to apply to the view. Defaults to None.
+- `router_kwargs` _dict, optional_ - Additional arguments to pass to the router. Defaults to None.
+

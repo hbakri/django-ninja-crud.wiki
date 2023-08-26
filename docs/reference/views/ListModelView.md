@@ -1,0 +1,64 @@
+# ListModelView
+
+```python
+class ListModelView(AbstractModelView)
+```
+
+A view class that handles listing instances of a model.
+It allows customization through a queryset getter and also supports decorators.
+
+**Example**:
+
+```python
+from ninja_crud.views import ModelViewSet, ListModelView
+from example.models import Department, Employee
+from example.schemas import DepartmentOut, EmployeeOut
+
+class DepartmentViewSet(ModelViewSet):
+    model_class = Department
+
+    # Basic usage: List all departments
+    # GET /departments/
+    list = ListModelView(output_schema=DepartmentOut)
+
+    # Advanced usage: List employees of a specific department
+    # GET /departments/{id}/employees/
+    list_employees = ListModelView(
+        detail=True,
+        queryset_getter=lambda id: Employee.objects.filter(department_id=id),
+        output_schema=EmployeeOut,
+    )
+```
+
+### \_\_init\_\_
+
+```python
+def __init__(output_schema: Type[Schema],
+             filter_schema: Type[FilterSchema] = None,
+             detail: bool = False,
+             queryset_getter: Union[DetailQuerySetGetter,
+                                    CollectionQuerySetGetter] = None,
+             decorators: List[Callable] = None,
+             router_kwargs: Optional[dict] = None) -> None
+```
+
+Initializes the ListModelView.
+
+**Arguments**:
+
+- `output_schema` _Type[Schema]_ - The schema used to serialize the retrieved objects.
+- `filter_schema` _Type[FilterSchema], optional_ - The schema used to validate the filters.
+- `detail` _bool, optional_ - Whether the view is a detail or collection view. Defaults to False.
+  
+  If set to True, `queryset_getter` must be provided.
+- `queryset_getter` _Union[DetailQuerySetGetter, CollectionQuerySetGetter], optional_ - A
+  function to customize the queryset used for retrieving the objects. Defaults to None.
+  The function should have one of the following signatures:
+  - For `detail=False`: () -> QuerySet[Model]
+  - For `detail=True`: (id: Any) -> QuerySet[Model]
+  
+  If not provided, the default manager of the `model_class` specified in the
+  `ModelViewSet` will be used.
+- `decorators` _List[Callable], optional_ - A list of decorators to apply to the view. Defaults to None.
+- `router_kwargs` _dict, optional_ - Additional arguments to pass to the router. Defaults to None.
+
