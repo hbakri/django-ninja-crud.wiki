@@ -6,12 +6,15 @@ class AbstractModelView(ABC)
 
 An abstract base class for all model views.
 
-Subclasses must implement the register_route and get_path methods.
+Subclasses must implement the register_route method.
 
 ### \_\_init\_\_
 
 ```python
-def __init__(decorators: List[Callable] = None,
+def __init__(method: HTTPMethod,
+             path: str,
+             detail: bool,
+             decorators: Optional[List[Callable]] = None,
              router_kwargs: Optional[dict] = None) -> None
 ```
 
@@ -19,8 +22,11 @@ Initializes the AbstractModelView with the given decorators and optional router 
 
 **Arguments**:
 
-- `decorators` _List[Callable], optional_ - A list of decorators to apply to the view. Defaults to None.
-- `router_kwargs` _dict, optional_ - Additional arguments to pass to the router. Defaults to None.
+- `method` _HTTPMethod_ - The HTTP method for the view.
+- `path` _str_ - The path to use for the view.
+- `detail` _bool_ - Whether the view is for a detail or collection route.
+- `decorators` _List[Callable], optional_ - A list of decorators to apply to the view. Defaults to [].
+- `router_kwargs` _dict, optional_ - Additional arguments to pass to the router. Defaults to {}.
 
 ### register\_route
 
@@ -35,24 +41,6 @@ Abstract method to register the view's route with the given router and model cla
 
 - `router` _Router_ - The router to register the route with.
 - `model_class` _Type[Model]_ - The Django model class for which the route should be created.
-  
-
-**Raises**:
-
-- `NotImplementedError` - This method must be implemented by a subclass.
-
-### get\_path
-
-```python
-@abstractmethod
-def get_path() -> str
-```
-
-Returns the URL path for this view, used in routing.
-
-**Returns**:
-
-- `str` - The URL path.
   
 
 **Raises**:

@@ -41,13 +41,14 @@ class DepartmentViewSet(ModelViewSet):
 def __init__(input_schema: Type[Schema],
              output_schema: Type[Schema],
              detail: bool = False,
-             model_factory: Union[DetailModelFactory,
-                                  CollectionModelFactory] = None,
-             pre_save: Union[CreateDetailSaveHook,
-                             CreateCollectionSaveHook] = None,
-             post_save: Union[CreateDetailSaveHook,
-                              CreateCollectionSaveHook] = None,
-             decorators: List[Callable] = None,
+             model_factory: Union[DetailModelFactory, CollectionModelFactory,
+                                  None] = None,
+             pre_save: Union[CreateDetailSaveHook, CreateCollectionSaveHook,
+                             None] = None,
+             post_save: Union[CreateDetailSaveHook, CreateCollectionSaveHook,
+                              None] = None,
+             path: Optional[str] = None,
+             decorators: Optional[List[Callable]] = None,
              router_kwargs: Optional[dict] = None) -> None
 ```
 
@@ -84,6 +85,14 @@ Initializes the CreateModelView.
   - For `detail=True`: (request: HttpRequest, id: Any, instance: Model) -> None
   
   If not provided, the function will be a no-op.
-- `decorators` _List[Callable], optional_ - A list of decorators to apply to the view. Defaults to None.
-- `router_kwargs` _dict, optional_ - Additional arguments to pass to the router. Defaults to None.
+- `path` _str, optional_ - The path to use for the view. Defaults to:
+  - For `detail=False`: "/"
+  - For `detail=True`: "/{id}/{related_model_name_plural_to_snake_case}/"
+  
+  Where `related_model_name_plural_to_snake_case` refers to the plural form of the related model's name,
+  converted to snake_case. For example, for a related model "ItemDetail", the path might look like
+  "/{id}/item_details/". This format is particularly useful when querying related entities or
+  sub-resources of a main resource.
+- `decorators` _List[Callable], optional_ - A list of decorators to apply to the view. Defaults to [].
+- `router_kwargs` _dict, optional_ - Additional arguments to pass to the router. Defaults to {}.
 

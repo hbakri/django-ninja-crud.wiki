@@ -26,8 +26,9 @@ class DepartmentViewSet(ModelViewSet):
 
 ```python
 def __init__(output_schema: Type[Schema],
-             queryset_getter: DetailQuerySetGetter = None,
-             decorators: List[Callable] = None,
+             queryset_getter: Optional[DetailQuerySetGetter] = None,
+             path: Optional[str] = None,
+             decorators: Optional[List[Callable]] = None,
              router_kwargs: Optional[dict] = None) -> None
 ```
 
@@ -41,6 +42,7 @@ Initializes the RetrieveModelView.
   
   If not provided, the default manager of the `model_class` specified in the
   `ModelViewSet` will be used.
-- `decorators` _List[Callable], optional_ - A list of decorators to apply to the view. Defaults to None.
-- `router_kwargs` _dict, optional_ - Additional arguments to pass to the router. Defaults to None.
+- `path` _str, optional_ - The path to use for the view. Defaults to "/{id}".
+- `decorators` _List[Callable], optional_ - A list of decorators to apply to the view. Defaults to [].
+- `router_kwargs` _dict, optional_ - Additional arguments to pass to the router. Defaults to {}.
 

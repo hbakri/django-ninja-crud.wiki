@@ -25,9 +25,10 @@ class DepartmentViewSet(ModelViewSet):
 ### \_\_init\_\_
 
 ```python
-def __init__(pre_delete: PreDeleteHook = None,
-             post_delete: PostDeleteHook = None,
-             decorators: List[Callable] = None,
+def __init__(pre_delete: Optional[PreDeleteHook] = None,
+             post_delete: Optional[PostDeleteHook] = None,
+             path: Optional[str] = None,
+             decorators: Optional[List[Callable]] = None,
              router_kwargs: Optional[dict] = None) -> None
 ```
 
@@ -47,6 +48,7 @@ Initializes the DeleteModelView.
   Should have the signature (request: HttpRequest, id: Any, deleted_instance: Model) -> None.
   
   If not provided, the function will be a no-op.
-- `decorators` _List[Callable], optional_ - A list of decorators to apply to the view. Defaults to None.
-- `router_kwargs` _dict, optional_ - Additional arguments to pass to the router. Defaults to None.
+- `path` _str, optional_ - The path to use for the view. Defaults to "/{id}".
+- `decorators` _List[Callable], optional_ - A list of decorators to apply to the view. Defaults to [].
+- `router_kwargs` _dict, optional_ - Additional arguments to pass to the router. Defaults to {}.
 

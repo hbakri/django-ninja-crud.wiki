@@ -27,9 +27,10 @@ class DepartmentViewSet(ModelViewSet):
 ```python
 def __init__(input_schema: Type[Schema],
              output_schema: Type[Schema],
-             pre_save: UpdateSaveHook = None,
-             post_save: UpdateSaveHook = None,
-             decorators: List[Callable] = None,
+             pre_save: Optional[UpdateSaveHook] = None,
+             post_save: Optional[UpdateSaveHook] = None,
+             path: Optional[str] = None,
+             decorators: Optional[List[Callable]] = None,
              router_kwargs: Optional[dict] = None) -> None
 ```
 
@@ -53,6 +54,7 @@ the fields they want to update.
   - (request: HttpRequest, old_instance: Model, new_instance: Model) -> None
   
   If not provided, the function will be a no-op.
-- `decorators` _List[Callable], optional_ - A list of decorators to apply to the view. Defaults to None.
-- `router_kwargs` _dict, optional_ - Additional arguments to pass to the router. Defaults to None.
+- `path` _str, optional_ - The path to use for the view. Defaults to "/{id}".
+- `decorators` _List[Callable], optional_ - A list of decorators to apply to the view. Defaults to [].
+- `router_kwargs` _dict, optional_ - Additional arguments to pass to the router. Defaults to {}.
 
