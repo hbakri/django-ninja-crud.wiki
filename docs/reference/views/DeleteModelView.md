@@ -11,11 +11,11 @@ It allows customization through pre- and post-delete hooks and also supports dec
 
 ```python
 from ninja_crud.views import ModelViewSet, DeleteModelView
-from example.models import Department, Employee
-from example.schemas import DepartmentOut, EmployeeOut
+from examples.models import Department, Employee
+from examples.schemas import DepartmentOut, EmployeeOut
 
 class DepartmentViewSet(ModelViewSet):
-    model_class = Department
+    model = Department
 
     # Usage: Delete a department by id
     # DELETE /departments/{id}/
@@ -36,19 +36,19 @@ Initializes the DeleteModelView.
 
 **Arguments**:
 
-- `pre_delete` _PreDeleteHook, optional_ - A function that is called before deleting the instance.
+- `pre_delete` _Optional[PreDeleteHook], optional_ - A function that is called before deleting the instance.
   Defaults to None.
   
   Should have the signature (request: HttpRequest, instance: Model) -> None.
   
   If not provided, the function will be a no-op.
-- `post_delete` _PostDeleteHook, optional_ - A function that is called after deleting the instance.
+- `post_delete` _Optional[PostDeleteHook], optional_ - A function that is called after deleting the instance.
   Defaults to None.
   
   Should have the signature (request: HttpRequest, id: Any, deleted_instance: Model) -> None.
   
   If not provided, the function will be a no-op.
-- `path` _str, optional_ - The path to use for the view. Defaults to "/{id}".
-- `decorators` _List[Callable], optional_ - A list of decorators to apply to the view. Defaults to [].
-- `router_kwargs` _dict, optional_ - Additional arguments to pass to the router. Defaults to {}.
+- `path` _Optional[str], optional_ - The path to use for the view. Defaults to "/{id}".
+- `decorators` _Optional[List[Callable]], optional_ - A list of decorators to apply to the view. Defaults to [].
+- `router_kwargs` _Optional[dict], optional_ - Additional arguments to pass to the router. Defaults to {}.
 

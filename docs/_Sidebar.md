@@ -13,15 +13,18 @@
 
 ### Views
 
-  - [ModelViewSet](ModelViewSet)
   - [AbstractModelView](AbstractModelView)
   - [ListModelView](ListModelView)
   - [CreateModelView](CreateModelView)
   - [RetrieveModelView](RetrieveModelView)
   - [UpdateModelView](UpdateModelView)
-  - [PartialUpdateModelView](PartialUpdateModelView)
   - [DeleteModelView](DeleteModelView)
   - [Types](Types)
+
+### Viewsets
+
+  - [ModelViewSet](ModelViewSet)
+  - [BaseModelViewSet](BaseModelViewSet)
 
 ### Tests
 

@@ -12,11 +12,11 @@ and also supports decorators.
 
 ```python
 from ninja_crud.views import ModelViewSet, CreateModelView
-from example.models import Department, Employee
-from example.schemas import DepartmentIn, DepartmentOut, EmployeeIn, EmployeeOut
+from examples.models import Department, Employee
+from examples.schemas import DepartmentIn, DepartmentOut, EmployeeIn, EmployeeOut
 
 class DepartmentViewSet(ModelViewSet):
-    model_class = Department
+    model = Department
 
     # Basic usage: Create a department
     # POST /departments/
@@ -38,8 +38,8 @@ class DepartmentViewSet(ModelViewSet):
 ### \_\_init\_\_
 
 ```python
-def __init__(input_schema: Type[Schema],
-             output_schema: Type[Schema],
+def __init__(input_schema: Optional[Type[Schema]] = None,
+             output_schema: Optional[Type[Schema]] = None,
              detail: bool = False,
              model_factory: Union[DetailModelFactory, CollectionModelFactory,
                                   None] = None,
@@ -56,20 +56,22 @@ Initializes the CreateModelView.
 
 **Arguments**:
 
-- `input_schema` _Type[Schema]_ - The schema used to deserialize the payload.
-- `output_schema` _Type[Schema]_ - The schema used to serialize the created instance.
+- `input_schema` _Optional[Type[Schema]], optional_ - The schema used to deserialize the payload.
+  Defaults to None. If not provided, the `default_input_schema` of the `ModelViewSet` will be used.
+- `output_schema` _Optional[Type[Schema]], optional_ - The schema used to serialize the created instance.
+  Defaults to None. If not provided, the `default_output_schema` of the `ModelViewSet` will be used.
 - `detail` _bool, optional_ - Whether the view is a detail or collection view. Defaults to False.
   
   If set to True, `model_factory` must be provided.
-- `model_factory` _Union[DetailModelFactory, CollectionModelFactory], optional_ - A function
+- `model_factory` _Union[DetailModelFactory, CollectionModelFactory, None], optional_ - A function
   that returns a new instance of a model. Defaults to None.
   
   The function should have one of the following signatures:
   - For `detail=False`: () -> Model
   - For `detail=True`: (id: Any) -> Model
   
-  If not provided, the `model_class` specified in the `ModelViewSet` will be used.
-- `pre_save` _Union[CreateDetailSaveHook, CreateCollectionSaveHook], optional_ - A function that
+  If not provided, the `model` specified in the `ModelViewSet` will be used.
+- `pre_save` _Union[CreateDetailSaveHook, CreateCollectionSaveHook, None], optional_ - A function that
   is called before saving the instance. Defaults to None.
   
   The function should have one of the following signatures:
@@ -77,7 +79,7 @@ Initializes the CreateModelView.
   - For `detail=True`: (request: HttpRequest, id: Any, instance: Model) -> None
   
   If not provided, the function will be a no-op.
-- `post_save` _Union[CreateDetailSaveHook, CreateCollectionSaveHook], optional_ - A function that
+- `post_save` _Union[CreateDetailSaveHook, CreateCollectionSaveHook, None], optional_ - A function that
   is called after saving the instance. Defaults to None.
   
   The function should have one of the following signatures:
@@ -85,7 +87,7 @@ Initializes the CreateModelView.
   - For `detail=True`: (request: HttpRequest, id: Any, instance: Model) -> None
   
   If not provided, the function will be a no-op.
-- `path` _str, optional_ - The path to use for the view. Defaults to:
+- `path` _Optional[str], optional_ - The path to use for the view. Defaults to:
   - For `detail=False`: "/"
   - For `detail=True`: "/{id}/{related_model_name_plural_to_snake_case}/"
   
@@ -93,6 +95,6 @@ Initializes the CreateModelView.
   converted to snake_case. For example, for a related model "ItemDetail", the path might look like
   "/{id}/item_details/". This format is particularly useful when querying related entities or
   sub-resources of a main resource.
-- `decorators` _List[Callable], optional_ - A list of decorators to apply to the view. Defaults to [].
-- `router_kwargs` _dict, optional_ - Additional arguments to pass to the router. Defaults to {}.
+- `decorators` _Optional[List[Callable]], optional_ - A list of decorators to apply to the view. Defaults to [].
+- `router_kwargs` _Optional[dict], optional_ - Additional arguments to pass to the router. Defaults to {}.
 

@@ -25,8 +25,8 @@ Initializes the AbstractModelView with the given decorators and optional router 
 - `method` _HTTPMethod_ - The HTTP method for the view.
 - `path` _str_ - The path to use for the view.
 - `detail` _bool_ - Whether the view is for a detail or collection route.
-- `decorators` _List[Callable], optional_ - A list of decorators to apply to the view. Defaults to [].
-- `router_kwargs` _dict, optional_ - Additional arguments to pass to the router. Defaults to {}.
+- `decorators` _Optional[List[Callable]], optional_ - A list of decorators to apply to the view. Defaults to [].
+- `router_kwargs` _Optional[dict], optional_ - Additional arguments to pass to the router. Defaults to {}.
 
 ### register\_route
 
@@ -46,4 +46,10 @@ Abstract method to register the view's route with the given router and model cla
 **Raises**:
 
 - `NotImplementedError` - This method must be implemented by a subclass.
+  
+
+**Notes**:
+
+  This method should be called by the `register_routes` method of the `ModelViewSet` subclass.
+  It should not be called directly.
 
