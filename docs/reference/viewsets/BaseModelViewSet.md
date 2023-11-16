@@ -13,17 +13,17 @@ for serialization and deserialization of data.
 
 **Attributes**:
 
-  - model (Type[Model]): The Django model class for CRUD operations.
-  - default_input_schema (Type[Schema]): The default schema to use for
+- `model` _Type[Model]_ - The Django model class for CRUD operations.
+- `default_input_schema` _Type[Schema]_ - The default schema to use for
   deserializing the request payload.
-  - default_output_schema (Type[Schema]): The default schema to use for
+- `default_output_schema` _Type[Schema]_ - The default schema to use for
   serializing the response payload.
-  - list_view (ListModelView): The view to use for listing model instances.
-  - create_view (CreateModelView): The view to use for creating model instances.
-  - retrieve_view (RetrieveModelView): The view to use for retrieving model
+- `list_view` _ListModelView_ - The view to use for listing model instances.
+- `create_view` _CreateModelView_ - The view to use for creating model instances.
+- `retrieve_view` _RetrieveModelView_ - The view to use for retrieving model
   instances.
-  - update_view (UpdateModelView): The view to use for updating model instances.
-  - delete_view (DeleteModelView): The view to use for deleting model instances.
+- `update_view` _UpdateModelView_ - The view to use for updating model instances.
+- `delete_view` _DeleteModelView_ - The view to use for deleting model instances.
   
 
 **Example**:
@@ -48,7 +48,7 @@ DepartmentViewSet.register_routes(router)
   It is the exact equivalent and shorthand for the following:
 ```python
 from ninja import Router
-from ninja_crud import viewsets, views
+from ninja_crud import views, viewsets
 
 from examples.models import Department
 from examples.schemas import DepartmentIn, DepartmentOut
