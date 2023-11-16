@@ -29,6 +29,7 @@ multiple_payloads = Payloads(
     bad_request=[{"name": "bad_request"}],
     conflict=[{"name": "conflict"}]
 )
+```
 
 ### \_\_init\_\_
 
