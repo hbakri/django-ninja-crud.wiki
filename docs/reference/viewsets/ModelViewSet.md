@@ -12,10 +12,10 @@ define the CRUD behavior.
 
 **Attributes**:
 
-  - model (Type[Model]): The Django model class for CRUD operations.
-  - default_input_schema (Optional[Type[Schema]], optional): The default schema to use for
+- `model` _Type[Model]_ - The Django model class for CRUD operations.
+- `default_input_schema` _Optional[Type[Schema]], optional_ - The default schema to use for
   deserializing the request payload. Defaults to None.
-  - default_output_schema (Optional[Type[Schema]], optional): The default schema to use for
+- `default_output_schema` _Optional[Type[Schema]], optional_ - The default schema to use for
   serializing the response payload. Defaults to None.
   
   Example Usage:
@@ -34,17 +34,16 @@ router = Router()
 class DepartmentViewSet(viewsets.ModelViewSet):
     model = Department
 
-    list = views.ListModelView(output_schema=DepartmentOut)
-    create = views.CreateModelView(input_schema=DepartmentIn, output_schema=DepartmentOut)
-    retrieve = views.RetrieveModelView(output_schema=DepartmentOut)
-    update = views.UpdateModelView(input_schema=DepartmentIn, output_schema=DepartmentOut)
-    delete = views.DeleteModelView()
+    list_view = views.ListModelView(output_schema=DepartmentOut)
+    create_view = views.CreateModelView(input_schema=DepartmentIn, output_schema=DepartmentOut)
+    retrieve_view = views.RetrieveModelView(output_schema=DepartmentOut)
+    update_view = views.UpdateModelView(input_schema=DepartmentIn, output_schema=DepartmentOut)
+    delete_view = views.DeleteModelView()
 
-# The register_routes method must be called to register the routes with the router
 DepartmentViewSet.register_routes(router)
 
 # The router can then be used as normal
-@router.get("/{name}", response=DepartmentOut)
+@router.get("/name/{name}", response=DepartmentOut)
 def get_department_by_name(request: HttpRequest, name: str):
     return Department.objects.get(name=name)
 ```
@@ -58,6 +57,12 @@ from examples.views.department_views import router as department_router
 api = NinjaAPI(...)
 api.add_router("departments", department_router)
 ```
+  
+
+**Notes**:
+
+  The `register_routes` method must be called to register the CRUD endpoints
+  with a Ninja router. This should be done after defining the viewset.
 
 ### \_\_init\_subclass\_\_
 

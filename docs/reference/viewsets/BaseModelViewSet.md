@@ -75,3 +75,14 @@ DepartmentViewSet.register_routes(router)
   The `register_routes` method must be called to register the CRUD endpoints
   with a Ninja router. This should be done after defining the viewset.
 
+### \_\_init\_subclass\_\_
+
+```python
+def __init_subclass__(cls, **kwargs)
+```
+
+Special method in Python that is automatically called when a class is subclassed.
+
+For `BaseModelViewSet` subclasses, this method validates the class attributes and binds
+the views to the subclass. It should not be called directly.
+
