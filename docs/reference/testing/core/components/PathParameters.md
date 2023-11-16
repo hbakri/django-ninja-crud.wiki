@@ -44,5 +44,5 @@ path parameter configurations.
 - `ok` _Union[dict, List[dict]]_ - Path parameters for successful resolution. Can be a single
   dictionary representing one test case or a list of dictionaries for multiple test cases.
 - `not_found` _Union[dict, List[dict], None], optional_ - Path parameters expected to lead to a
-  'not found' outcome. Accepts either a single dictionary or a list of dictionaries. Defaults to `None`.
+  'not found' outcome. Accepts either a single dictionary or a list of dictionaries. Defaults to None.
 

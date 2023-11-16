@@ -21,17 +21,17 @@ define the CRUD behavior.
   Example Usage:
   1. Define your `ModelViewSet` and register its routes:
 ```python
-# examples/views.py
-from ninja import Router
+# examples/views/department_views.py
 from django.http import HttpRequest
-from ninja_crud import views
-from ninja_crud.views import ModelViewSet
+from ninja import Router
+from ninja_crud import views, viewsets
+
 from examples.models import Department
 from examples.schemas import DepartmentIn, DepartmentOut
 
 router = Router()
 
-class DepartmentViewSet(ModelViewSet):
+class DepartmentViewSet(viewsets.ModelViewSet):
     model = Department
 
     list = views.ListModelView(output_schema=DepartmentOut)
@@ -53,7 +53,7 @@ def get_department_by_name(request: HttpRequest, name: str):
 ```python
 # config/api.py
 from ninja import NinjaAPI
-from examples.views import router as department_router
+from examples.views.department_views import router as department_router
 
 api = NinjaAPI(...)
 api.add_router("departments", department_router)

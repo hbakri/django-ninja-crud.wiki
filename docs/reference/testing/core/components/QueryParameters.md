@@ -46,5 +46,5 @@ query parameter configurations.
   dictionary representing one test case or a list of dictionaries for multiple test cases.
 - `bad_request` _Union[dict, List[dict], None], optional_ - Query parameters expected to lead to a
   'bad request' outcome. Accepts either a single dictionary or a list of dictionaries.
-  Defaults to `None`.
+  Defaults to None.
 

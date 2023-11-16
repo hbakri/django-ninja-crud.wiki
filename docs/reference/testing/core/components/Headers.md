@@ -46,7 +46,7 @@ Initializes the Headers instance, allowing for the specification of various head
 - `ok` _Union[dict, List[dict]]_ - Headers for successful requests. Can be a single dictionary
   for one test case, or a list of dictionaries for multiple cases.
 - `forbidden` _Union[dict, List[dict], None], optional_ - Headers expected to yield a 'forbidden'
-  response. Accepts a single dictionary or a list of dictionaries. Defaults to `None`.
+  response. Accepts a single dictionary or a list of dictionaries. Defaults to None.
 - `unauthorized` _Union[dict, List[dict], None], optional_ - Headers expected to yield an 'unauthorized'
-  response. Like `ok` and `forbidden`, it accepts both a single dictionary or a list. Defaults to `None`.
+  response. Like `ok` and `forbidden`, it accepts both a single dictionary or a list. Defaults to None.
 

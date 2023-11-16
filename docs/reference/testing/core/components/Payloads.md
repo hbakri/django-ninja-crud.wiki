@@ -46,8 +46,8 @@ Initializes the Payloads instance, allowing for the specification of various pay
 - `ok` _Union[dict, List[dict]]_ - Payloads for successful requests. Can be a single dictionary
   for one test case, or a list of dictionaries for multiple cases.
 - `bad_request` _Union[dict, List[dict], None], optional_ - Payloads expected to yield a 'bad request'
-  response. Accepts a single dictionary or a list of dictionaries. Defaults to `None`.
+  response. Accepts a single dictionary or a list of dictionaries. Defaults to None.
 - `conflict` _Union[dict, List[dict], None], optional_ - Payloads expected to yield a 'conflict'
   response. Like `ok` and `bad_request`, it accepts both a single dictionary or a list.
-  Defaults to `None`.
+  Defaults to None.
 
