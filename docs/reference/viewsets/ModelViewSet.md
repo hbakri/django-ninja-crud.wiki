@@ -18,7 +18,9 @@ define the CRUD behavior.
 - `default_output_schema` _Optional[Type[Schema]], optional_ - The default schema to use for
   serializing the response payload. Defaults to None.
   
-  Example Usage:
+
+**Example**:
+
   1. Define your `ModelViewSet` and register its routes:
 ```python
 # examples/views/department_views.py

@@ -14,7 +14,9 @@ ensuring comprehensive and consistent testing of `ModelViewSet` instances.
 - `model_viewset_class` _Type[ModelViewSet]_ - The ModelViewSet subclass to test.
 - `base_path` _str_ - The base path for the model views.
   
-  Example Usage:
+
+**Example**:
+
   1. Define your `ModelViewSet` and register its routes:
 ```python
 # examples/views/department_views.py
@@ -50,7 +52,7 @@ api = NinjaAPI(urls_namespace="examples")
 api.add_router("departments", department_router)
 ```
   
-  3. Create your test class by subclassing `TestModelViewSet`:
+  3. Create your test class by subclassing `ModelViewSetTestCase`:
 ```python
 # examples/tests/test_department_views.py
 from ninja_crud.testing.core.components import PathParameters, Payloads
@@ -97,7 +99,7 @@ class TestDepartmentViewSet(ModelViewSetTestCase):
 
   This class should not be instantiated directly. Instead, it should be subclassed.
   It utilizes the `__init_subclass__` method to perform automatic validation,
-  binding of `AbstractTestModelView` instances, and registration of test methods.
+  binding of `AbstractModelViewTest` instances, and registration of test methods.
 
 ### \_\_init\_subclass\_\_
 
@@ -107,8 +109,8 @@ def __init_subclass__(cls, **kwargs)
 
 Special method in Python that is automatically called when a class is subclassed.
 
-For `TestModelViewSet` subclasses, this method is used to validate the class
-attributes, bind the `AbstractTestModelView` instances to the subclass and to
+For `ModelViewSetTestCase` subclasses, this method is used to validate the class
+attributes, bind the `AbstractModelViewTest` instances to the subclass and to
 their corresponding model views, and register the test methods. It should not be
 called directly.
 
