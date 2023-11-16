@@ -44,5 +44,6 @@ query parameter configurations.
 - `ok` _Union[dict, List[dict]]_ - Query parameters for successful resolution. Can be a single
   dictionary representing one test case or a list of dictionaries for multiple test cases.
 - `bad_request` _Union[dict, List[dict], None], optional_ - Query parameters expected to lead to a
-  'bad request' outcome. Accepts either a single dictionary or a list of dictionaries. Defaults to None.
+  'bad request' outcome. Accepts either a single dictionary or a list of dictionaries.
+  Defaults to `None`.
 
